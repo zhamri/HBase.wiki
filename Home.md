@@ -8,3 +8,8 @@ table_help - Provides help for table-reference commands.
 
 whoami - Provides information about the user.
 ```
+
+## Example
+```
+hbase> help "drop"
+```
