@@ -16,6 +16,11 @@ whoami - Provides information about the user.
 
 ## Example
 ```
+hbase> help (Get a list of commands)
 hbase> help "create"
 hbase> help "drop"
 ```
+
+## References:
+1. https://www.javatpoint.com/hbase-commands
+
