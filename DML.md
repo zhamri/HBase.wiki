@@ -1,8 +1,8 @@
-## Data Manipulation Language
+## Data Manipulation Language (DML)
 ```
 put - Puts a cell value at a specified column in a specified row in a particular table.
 
-get - Fetches the contents of row or a cell.
+get - Fetches the contents of a row or a cell.
 
 delete - Deletes a cell value in a table.
 
