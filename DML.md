@@ -53,6 +53,11 @@ hbase> deleteall 'Car', 'row2', 'details'
 
 // truncate 'table_name'
 hbase> truncate 'Car'
+
+// append 'table_name', 'row_key', 'column_family:column', 'value'
+hbase> append 'Car', 'row2', 'details:notes', 'Note for Honda Cars'
+
+Note: The append operation in HBase is atomic per row. This means that no other operation can interleave once the append has started on a particular row. Cannot create a new column_family.
 ```
 
 ## Note:
