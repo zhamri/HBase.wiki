@@ -1,3 +1,8 @@
+## Starting HBase Shell
+```
+% hbase shell
+```
+
 ## General Commands
 ```
 status - Provides the status of HBase, for example, the number of servers.
@@ -11,5 +16,6 @@ whoami - Provides information about the user.
 
 ## Example
 ```
+hbase> help "create"
 hbase> help "drop"
 ```
