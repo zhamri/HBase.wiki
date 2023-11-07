@@ -24,3 +24,38 @@ drop_all - Drops the tables matching the ‘regex’ given in the command.
 
 Java Admin API - Prior to all the above commands, Java provides an Admin API to achieve DDL functionalities through programming. Under org.apache.hadoop.hbase.client package, HBaseAdmin and HTableDescriptor are the two important classes in this package that provide DDL functionalities.
 ```
+
+## Example (HBase is case sensitive)
+```
+To display the schema
+// describe 'table_name'
+hbase> describe 'Car'
+```
+
+
+## Alter Table
+```
+To add a new column family:
+// alter 'table_name', NAME => 'new_column_family'
+alter 'Car', NAME => 'zhamri'
+
+To delete a column family:
+// alter 'table_name', 'delete' => 'column_family_to_delete'
+alter 'Car', 'delete' => 'zhamri'
+
+To rename the column_family
+// Step 1: Add the new column family 'zhamri'
+disable 'Car'
+alter 'Car', NAME => 'zhamri'
+enable 'Car'
+
+// Step 2: You would use a custom script to copy data from 'details' to 'zhamri'. This step requires a custom script.
+
+// Step 3: Delete the old column family 'details'
+disable 'Car'
+alter 'Car', 'delete' => 'details'
+enable 'Car'
+```
+
+## References:
+1. https://www.tutorialspoint.com/hbase/hbase_shell.htm
