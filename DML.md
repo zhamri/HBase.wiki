@@ -58,6 +58,34 @@ hbase> truncate 'Car'
 hbase> append 'Car', 'row2', 'details:notes', 'Note for Honda Cars'
 
 Note: The append operation in HBase is atomic per row. This means that no other operation can interleave once the append has started on a particular row. Cannot create a new column_family.
+
+To display the schema
+// describe 'table_name'
+hbase> describe 'Car'
+```
+
+## Alter Table
+```
+To add a new column family:
+// alter 'table_name', NAME => 'new_column_family'
+alter 'Car', NAME => 'zhamri'
+
+To delete a column family:
+// alter 'table_name', 'delete' => 'column_family_to_delete'
+alter 'Car', 'delete' => 'zhamri'
+
+To rename the column_family
+// Step 1: Add the new column family 'zhamri'
+disable 'Car'
+alter 'Car', NAME => 'zhamri'
+enable 'Car'
+
+// Step 2: You would use a custom script to copy data from 'details' to 'zhamri'. This step requires a custom script.
+
+// Step 3: Delete the old column family 'details'
+disable 'Car'
+alter 'Car', 'delete' => 'details'
+enable 'Car'
 ```
 
 ## Note:
