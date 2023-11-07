@@ -27,11 +27,30 @@ Java Admin API - Prior to all the above commands, Java provides an Admin API to 
 
 ## Example (HBase is case sensitive)
 ```
+hbase> list
+hbase> disable 'Car'
+hbase> enable 'Car'
+hbase> is_disabled 'Car'
+hbase> is_enabled 'Car'
+hbase> exists 'Car'
+
+//You can't drop a table that is enabled, you typically need to disable it first:
+hbase> disable 'Car'
+hbase> drop 'Car'
+
+// drop_all 'regex'
+hbase> drop_all 'Test.*'
+
+// create 'table_name', 'column_family'
+// create 'table_name', 'column_family1', 'column_family2', ...
+// create 'table_name', {NAME => 'column_family', VERSIONS => 5, COMPRESSION => 'GZ', ...}
+create 'Car', 'details', 'info'
+create 'Car', {NAME => 'details', VERSIONS => 3}, {NAME => 'info'}
+
 To display the schema
 // describe 'table_name'
 hbase> describe 'Car'
 ```
-
 
 ## Alter Table
 ```
