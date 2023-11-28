@@ -1,3 +1,9 @@
+```
+/usr/local/Cellar/hbase/2.5.6/bin
+
+/usr/local/Cellar/hbase/2.5.6/libexec/bin
+```
+
 ## Start
 ```
 % cd $HBASE_HOME
