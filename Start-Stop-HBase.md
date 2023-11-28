@@ -1,0 +1,15 @@
+## Start
+```
+% cd $HBASE_HOME
+% ./bin/start-hbase.sh
+% ./bin/local-master-backup.sh start 2
+% ./bin/./local-regionservers.sh start 3
+```
+
+## Stop
+```
+% ./bin/./local-regionservers.sh stop 3
+% ls /tmp
+% cat /tmp/hbase-<YOUR USER NAME>-2-master.pid|xargs kill -9
+% ./bin/stop-hbase.sh
+```
