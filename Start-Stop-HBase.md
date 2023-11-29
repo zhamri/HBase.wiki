@@ -4,6 +4,12 @@
 /usr/local/Cellar/hbase/2.5.6/libexec/bin
 ```
 
+## Start using brew
+```
+brew services list
+brew services start hbase
+```
+
 ## Start
 ```
 % cd $HBASE_HOME
@@ -18,4 +24,9 @@
 % ls /tmp
 % cat /tmp/hbase-<YOUR USER NAME>-2-master.pid|xargs kill -9
 % ./bin/stop-hbase.sh
+```
+
+## Start regionserver
+```
+hbase-daemon.sh start regionserver
 ```
