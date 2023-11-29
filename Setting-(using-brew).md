@@ -25,9 +25,18 @@ find / -name "hdfs-site.xml"
 </property>
 ```
 
+### JAVA_HOME
+```
+% echo $JAVA_HOME
+
+/usr/local/Cellar/openjdk@8/1.8.0+312/libexec/openjdk.jdk/Contents/Home
+```
+
 ### hbase-env.sh
 ```
 JAVA_HOME=$(/usr/libexec/java_home -v1.8)
+
+export JAVA_HOME="${JAVA_HOME:-/usr/local/Cellar/openjdk@8/1.8.0+312/libexec/openjdk.jdk/Contents/Home}"
 ```
 
 ### Start HBase
