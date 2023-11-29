@@ -25,6 +25,8 @@ hbase org.apache.hadoop.hbase.mapreduce.ImportTsv -Dimporttsv.separator=”,” 
 ```
 hbase:010:0> create 'student', 'cf'
 
+% hadoop fs -mkdir /data
+
 % hadoop fs -copyFromLocal /Users/zhamri/Downloads/STIA1123_Student_Info2.csv /data
 
 % hadoop fs -ls /data
