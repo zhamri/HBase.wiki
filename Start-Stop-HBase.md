@@ -30,3 +30,12 @@ brew services start hbase
 ```
 hbase-daemon.sh start regionserver
 ```
+
+## Config Files
+```
+/usr/local/Cellar/hbase/2.5.6/libexec/conf
+
+hbase-site.xml
+hbase-env.sh
+```
+
